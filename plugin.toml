@@ -1,0 +1,64 @@
+id = "discovery.mybatis-log"
+name = "MyBatis SQL Log"
+version = "1.1.0"
+description = "实时还原 Run / Debug 中的 MyBatis SQL，支持格式化、搜索、复制和跳转到 Mapper。只在本机处理日志。"
+authors = ['Discovery']
+icon = 'icon.svg'
+description-file = 'description.md'
+categories = ["frameworks", "tools"]
+engines.openidea = "^1.27"
+wasm = "dist/plugin.wasm"
+activation = ["on-event:run-output", "on-view:sql"]
+
+[capabilities]
+required = ["run.output", "clipboard", "editor.read", "project.read", "storage"]
+
+[[contributes.views]]
+id = "sql"
+title = "MyBatis Log"
+location = 'bottom'
+header = 'none'
+icon = "icon.svg"
+web = "web/index.html"
+
+[[contributes.commands]]
+id = "toggle"
+title = "MyBatis Log Plugin · 启用 / 停用"
+category = "MyBatis SQL"
+icon = "icon.svg"
+
+[[contributes.commands]]
+id = "show"
+title = "MyBatis Log Plugin"
+category = "MyBatis SQL"
+
+[[contributes.commands]]
+id = "output"
+title = "查看 SQL 文本输出"
+category = "MyBatis SQL"
+
+[[contributes.commands]]
+id = "selection"
+title = "还原选中的 MyBatis 日志"
+category = "MyBatis SQL"
+
+[[contributes.menus]]
+menu = "tools"
+command = "show"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "toggle"
+
+[[contributes.menus]]
+menu = "runConsole.toolbar"
+command = "toggle"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "selection"
+
+[[screenshots]]
+path = 'preview.png'
+alt = 'MyBatis Log 连续显示日志前缀和已填入参数的 SQL'
+

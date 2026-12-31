@@ -1,0 +1,11 @@
+/target/
+/dist/
+/sdk/
+*.oiplugin
+*.zip
+
+
+*.key
+*.pem
+.env
+__pycache__/

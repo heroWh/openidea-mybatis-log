@@ -1,0 +1,8 @@
+03-14 09:30:00.439 DEBUG 4096 [          main] c.demo.BookMapper.findByGenre(BaseJdbcLogger.java:137): ==>  Preparing: SELECT id, title, price FROM books WHERE genre = ? ORDER BY title
+03-14 09:30:00.444 DEBUG 4096 [          main] c.demo.BookMapper.findByGenre(BaseJdbcLogger.java:137): ==> Parameters: history(String)
+14:32:16.213 [http-1] DEBUG c.demo.OrderMapper.list - ==>  Preparing: SELECT order_id, amount, created_at FROM orders WHERE user_id = ? AND status = ? ORDER BY created_at DESC LIMIT ?
+14:32:16.214 [http-1] DEBUG c.demo.OrderMapper.list - ==> Parameters: 128(Long), 已完成(String), 50(Integer)
+14:32:16.215 [http-1] DEBUG c.demo.OrderMapper.list - <==      Total: 2
+14:32:16.218 [http-3] DEBUG c.demo.UserMapper.find - ==>  Preparing: SELECT id, name FROM users WHERE name = ? AND age >= ? AND title <> '?'
+14:32:16.219 [http-3] DEBUG c.demo.UserMapper.find - ==> Parameters: O'Neil, 张(String), 18(Integer)
+
