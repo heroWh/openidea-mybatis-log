@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyBatis Log</title>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<header><strong>MyBatis Log</strong><div class="tab"><span class="mark"></span> SQL</div><span id="state" hidden>已停用</span></header>
+<main>
+<nav aria-label="SQL 日志工具">
+<button id="start" title="启用监听" data-icon="start"></button>
+<button id="stop" title="停用监听" data-icon="stop"></button>
+<button id="settings" title="日志设置" data-icon="settings"></button>
+<hr>
+<button id="prev" title="上一条 SQL" data-icon="up"></button>
+<button id="next" title="下一条 SQL" data-icon="down"></button>
+<hr>
+<button id="wrap" title="自动换行" data-icon="wrap" aria-pressed="true"></button>
+<button id="follow" title="跟随最新日志" data-icon="end" aria-pressed="true"></button>
+<button id="pretty" title="格式化 SQL" data-icon="format" aria-pressed="false"></button>
+<button id="clear" title="清空 SQL 日志" data-icon="trash"></button>
+</nav>
+<section>
+ <div class="tools">
+   <span class="mark"></span><span>SQL</span>
+   <span id="status" role="status"></span><span id="skipped"></span>
+   <button id="find" title="查找 SQL 或 Mapper (Ctrl+F)" data-icon="search"></button>
+   <button id="paste" title="粘贴日志" data-icon="paste"></button>
+   <button id="copy" title="复制当前 SQL" data-icon="copy"></button>
+   <button id="output" title="在 Output 中查看文本" data-icon="output"></button>
+ </div>
+ <div id="findbar" hidden><input type="search" id="query" aria-label="筛选日志" placeholder="筛选 SQL、Mapper 或线程名"><span id="count"></span><button id="closeSearch" title="关闭筛选" data-icon="close"></button></div>
+ <div id="console" tabindex="0" role="log" aria-label="MyBatis SQL 日志">
+  <div id="log"></div><div id="empty" hidden></div>
+ </div>
+</section>
+</main>
+<div id="menu" role="menu" hidden>
+ <button id="toggle"><span class="mark"></span><span>MyBatis Log Plugin</span></button>
+ <hr><button id="copyOne">复制当前 SQL</button><button id="copyAll">复制全部 SQL</button>
+ <button id="jump">跳转到 Mapper</button>
+ <button id="pasteItem">粘贴日志并还原</button>
+ <hr><button id="clearItem">清空 SQL 日志</button>
+</div>
+<div id="options" hidden>
+ <strong>日志设置</strong>
+ <label>SQL 颜色<input id="sqlColor" type="color" value="#ec6473"></label>
+ <label>注释颜色<input id="metaColor" type="color" value="#79ac81"></label>
+ <label>字号<input id="size" type="number" min="10" max="28" value="15"></label>
+ <label><input type="checkbox" id="meta" checked>显示原日志前缀</label>
+ <button id="reset">恢复默认</button>
+</div>
+<dialog id="dialog">
+ <form id="importForm"><strong>粘贴 MyBatis 日志</strong>
+ <textarea id="logs" spellcheck="false" placeholder="==>  Preparing: SELECT * FROM users WHERE id = ?&#10;==> Parameters: 42(Long)" aria-label="粘贴 MyBatis 日志" required></textarea>
+ <div id="error" role="alert"></div><div class="actions"><button type="button" id="cancel">取消</button><button class="primary">还原 SQL</button></div>
+ </form>
+</dialog>
+</body></html>
